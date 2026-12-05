@@ -1462,7 +1462,7 @@
       '* Tu foto será utilizada para generar tu credencial digital de integrante oficial de La Movida de SST Plus.': '* Votre photo sera utilisée pour générer votre carte numérique officielle de membre de La Movida de SST Plus.',
       'La foto de perfil es obligatoria.': 'La photo de profil est obligatoire.',
       'Acuerdo de Privacidad:': 'Accord de confidentialité :',
-      'Entiendo que mis datos (incluida la fotografía) se utilizarán para mi registro, credencial, perfil profesional en el Directorio y acceso a servicios de La Movida de SST. He leído el aviso de privacidad y acepto las normas de la comunidad.': 'Je comprends que mes données, y compris ma photo, seront utilisées pour mon inscription, mon badge numérique, mon profil professionnel dans l'Annuaire et l'accès aux services de La Movida de SST. J'ai lu l'avis de confidentialité et j'accepte les règles de la communauté.',
+      'Entiendo que mis datos (incluida la fotografía) se utilizarán para mi registro, credencial, perfil profesional en el Directorio y acceso a servicios de La Movida de SST. He leído el aviso de privacidad y acepto las normas de la comunidad.': "Je comprends que mes données, y compris ma photo, seront utilisées pour mon inscription, mon badge numérique, mon profil professionnel dans l'Annuaire et l'accès aux services de La Movida de SST. J'ai lu l'avis de confidentialité et j'accepte les règles de la communauté.",
       'Anterior': 'Précédent',
       'Siguiente': 'Suivant',
       'Completar Registro': 'Terminer l’inscription',
@@ -2220,11 +2220,34 @@
             const grupoWhatsapp = document.getElementById('successWhatsappGroup');
             const grupoWhatsappTexto = document.getElementById('successWhatsappGroupText');
             const gruposEstadosWhatsapp = document.getElementById('successWhatsappStatesGroup');
-            if (grupoWhatsapp) {
-                grupoWhatsapp.href = esVenezuela
-                    ? 'https://chat.whatsapp.com/INlj0fDRfsrJapArSVzGMt?s=cl&p=a&iam=2'
-                    : 'https://chat.whatsapp.com/DIU1Y140TMn81uTmG4u8OT';
-            }
+            // Leer las invitaciones públicas sin enviar datos del integrante.
+            if (grupoWhatsapp) grupoWhatsapp.removeAttribute('href');
+            if (gruposEstadosWhatsapp) gruposEstadosWhatsapp.removeAttribute('href');
+            void (async () => {
+                const validLink = v => typeof v === 'string' && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,64}(?:\?[A-Za-z0-9_=&%\-]+)?$/.test(v);
+                const defaults = {
+                    whatsapp_venezuela: 'https://chat.whatsapp.com/INlj0fDRfsrJapArSVzGMt?s=cl&p=a&iam=2',
+                    whatsapp_internacional: 'https://chat.whatsapp.com/DIU1Y140TMn81uTmG4u8OT',
+                    whatsapp_estados: 'https://chat.whatsapp.com/E3A0nzbY4TkE6WXsPI10nW'
+                };
+                let links = defaults;
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 3500);
+                try {
+                    if (supabaseClient) {
+                        const {data,error} = await supabaseClient.from('movida_communication_links_v1')
+                            .select('whatsapp_venezuela,whatsapp_internacional,whatsapp_estados')
+                            .eq('id',true).abortSignal(controller.signal).single();
+                        if (!error && data && Object.keys(defaults).every(k => validLink(data[k]))) links = data;
+                    }
+                } catch (_) {
+                    // El registro no se interrumpe si la consulta no está disponible.
+                } finally {
+                    clearTimeout(timer);
+                    if (grupoWhatsapp) grupoWhatsapp.href = esVenezuela ? links.whatsapp_venezuela : links.whatsapp_internacional;
+                    if (gruposEstadosWhatsapp) gruposEstadosWhatsapp.href = links.whatsapp_estados;
+                }
+            })();
             if (grupoWhatsappTexto) {
                 grupoWhatsappTexto.textContent = esVenezuela
                     ? 'Mega Grupo Movida SST'
