@@ -1135,7 +1135,7 @@
       'Correo enviado': 'Email sent',
       'Registro guardado; correo programado': 'Registration saved; email queued',
       'Registro guardado; correo no confirmado': 'Registration saved; email not confirmed',
-      'Tu registro está completo. Supabase reintentará automáticamente el correo; guarda también el código mostrado en pantalla.': 'Your registration is complete. Supabase will automatically retry the email; also save the code shown on screen.',
+      'Tu registro está completo. El correo de confirmación está programado. Guarda también el código mostrado en pantalla.': 'Your registration is complete. Supabase will automatically retry the email; also save the code shown on screen.',
       'Tu registro está completo. Guarda el código mostrado en pantalla.': 'Your registration is complete. Save the code shown on screen.',
       'Unirse al Grupo Oficial de WhatsApp': 'Join the Official WhatsApp Group',
       'Grupo de Estudio Venezuela': 'Venezuela Study Group',
@@ -2383,84 +2383,22 @@
             return Boolean(data);
         }
 
-        async function enviarCorreoRegistroConAppsScript(registro) {
+        async function enviarCorreoRegistroGmail(registro) {
             actualizarEstadoCorreo('enviando', registro.correo);
-
-            let correoEnCola = false;
             try {
-                await encolarCorreoRegistro(registro);
-                correoEnCola = true;
-            } catch (errorCola) {
-                console.warn('No fue posible crear inicialmente el control del correo:', errorCola);
-            }
-
-            const datosCorreo = new URLSearchParams({
-                action: 'send_registration_email',
-                cedula: registro.cedula,
-                documento: registro.documento || registro.cedula,
-                pais_iso2: registro.pais_iso2 || 'VE',
-                codigo_integrante: registro.codigo_integrante
-            });
-
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-            try {
-                const response = await fetch(EMAIL_SCRIPT_URL, {
-                    method: 'POST',
-                    body: datosCorreo,
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-                    },
-                    redirect: 'follow',
-                    signal: controller.signal
+                if (!supabaseClient) throw new Error('Servicio de correo no disponible.');
+                const { data, error } = await supabaseClient.rpc('encolar_correo_gmail_v1', {
+                    p_pais_iso2: registro.pais_iso2 || 'VE',
+                    p_documento: registro.documento || registro.cedula,
+                    p_codigo_integrante: registro.codigo_integrante
                 });
-
-                const rawText = await response.text();
-                let resultado = null;
-                try {
-                    resultado = JSON.parse(rawText);
-                } catch (_) {
-                    throw new Error('Apps Script devolvió una respuesta no válida.');
-                }
-
-                if (!response.ok || resultado?.result !== 'success') {
-                    throw new Error(resultado?.message || 'No se pudo confirmar el envío del correo.');
-                }
-
-                actualizarEstadoCorreo('enviado', registro.correo);
-
-                try {
-                    await confirmarCorreoRegistroEnviado(registro);
-                } catch (errorConfirmacion) {
-                    // Si esta confirmación falla, la cola volverá a consultar Apps Script.
-                    // Su protección contra duplicados responderá que ya fue procesado.
-                    console.warn('El correo salió, pero Supabase no confirmó todavía su estado:', errorConfirmacion);
-                }
-
+                if (error || !data) throw error || new Error('No se confirmó el correo.');
+                actualizarEstadoCorreo(data.estado === 'enviado' ? 'enviado' : 'pendiente', registro.correo);
                 return true;
             } catch (error) {
-                console.warn('El registro se guardó, pero el correo no pudo confirmarse:', error);
-
-                if (!correoEnCola) {
-                    try {
-                        await encolarCorreoRegistro(
-                            registro,
-                            error?.message || String(error)
-                        );
-                        correoEnCola = true;
-                    } catch (errorCola) {
-                        console.warn('Tampoco fue posible programar el reintento del correo:', errorCola);
-                    }
-                }
-
-                actualizarEstadoCorreo(
-                    correoEnCola ? 'pendiente' : 'error',
-                    registro.correo
-                );
+                console.warn('No se pudo programar el correo de confirmación.');
+                actualizarEstadoCorreo('error', registro.correo);
                 return false;
-            } finally {
-                clearTimeout(timeoutId);
             }
         }
 
@@ -3067,7 +3005,7 @@
                     finalizarRegistroVisual(codigo, paisIso2);
 
                     // El correo no revierte el registro.
-                    void enviarCorreoRegistroConAppsScript(
+                    void enviarCorreoRegistroGmail(
                         registroFinal
                     );
 
@@ -3139,7 +3077,7 @@
                                 registroCreado.codigo_integrante
                         };
 
-                        void enviarCorreoRegistroConAppsScript(
+                        void enviarCorreoRegistroGmail(
                             registroCorreo
                         );
 
