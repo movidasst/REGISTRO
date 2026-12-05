@@ -868,7 +868,7 @@
                             <i id="correoStatusIcon" class="fa-solid fa-envelope-circle-check text-movida-teal mt-0.5"></i>
                             <div>
                                 <p id="correoStatusTitle" class="text-xs font-black text-movida-blue">Preparando correo de confirmación</p>
-                                <p id="correoStatusText" class="text-[0.7rem] leading-relaxed text-slate-500 mt-0.5">El registro ya está guardado en Supabase.</p>
+                                <p id="correoStatusText" class="text-[0.7rem] leading-relaxed text-slate-500 mt-0.5">Tu registro está completo.</p>
                             </div>
                         </div>
                     </div>
@@ -1130,12 +1130,12 @@
       'Podrás cargarla desde el acceso de integrantes.': 'You can upload it later from member access.',
       'El registro está guardado. Podrás cargar la fotografía desde el acceso de integrantes.': 'Your registration is saved. You can upload the photo later from member access.',
       'Preparando correo de confirmación': 'Preparing confirmation email',
-      'El registro ya está guardado en Supabase.': 'Your registration is already saved in Supabase.',
+      'Tu registro está completo.': 'Your registration is complete.',
       'Enviando correo de confirmación': 'Sending confirmation email',
       'Correo enviado': 'Email sent',
-      'Registro guardado; correo programado': 'Registration saved; email queued',
+      'Correo de bienvenida en camino': 'Welcome email on its way',
       'Registro guardado; correo no confirmado': 'Registration saved; email not confirmed',
-      'Tu registro está completo. El correo de confirmación está programado. Guarda también el código mostrado en pantalla.': 'Your registration is complete. Supabase will automatically retry the email; also save the code shown on screen.',
+      'Recibirás un correo de bienvenida con tus datos de acceso. Guarda tu código de integrante.': 'You will receive a welcome email with your access details. Keep your member code.',
       'Tu registro está completo. Guarda el código mostrado en pantalla.': 'Your registration is complete. Save the code shown on screen.',
       'Unirse al Grupo Oficial de WhatsApp': 'Join the Official WhatsApp Group',
       'Mega Grupo Movida SST': 'Venezuela Study Group',
@@ -1305,12 +1305,12 @@
       'Podrás cargarla desde el acceso de integrantes.': 'Você poderá enviá-la depois pelo acesso de integrantes.',
       'El registro está guardado. Podrás cargar la fotografía desde el acceso de integrantes.': 'Seu registro está salvo. Você poderá enviar a foto depois pelo acesso de integrantes.',
       'Preparando correo de confirmación': 'Preparando e-mail de confirmação',
-      'El registro ya está guardado en Supabase.': 'O registro já está salvo no Supabase.',
+      'Tu registro está completo.': 'Seu registro está completo.',
       'Enviando correo de confirmación': 'Enviando e-mail de confirmação',
       'Correo enviado': 'E-mail enviado',
-      'Registro guardado; correo programado': 'Registro salvo; e-mail programado',
+      'Correo de bienvenida en camino': 'E-mail de boas-vindas a caminho',
       'Registro guardado; correo no confirmado': 'Registro salvo; e-mail não confirmado',
-      'Tu registro está completo. Supabase reintentará automáticamente el correo; guarda también el código mostrado en pantalla.': 'Seu registro está completo. O Supabase tentará reenviar o e-mail automaticamente; guarde também o código exibido na tela.',
+      'Recibirás un correo de bienvenida con tus datos de acceso. Guarda tu código de integrante.': 'Você receberá um e-mail de boas-vindas com seus dados de acesso. Guarde seu código de integrante.',
       'Tu registro está completo. Guarda el código mostrado en pantalla.': 'Seu registro está completo. Guarde o código exibido na tela.',
       'Unirse al Grupo Oficial de WhatsApp': 'Entrar no Grupo Oficial do WhatsApp',
       'Mega Grupo Movida SST': 'Grupo de Estudo Venezuela',
@@ -1480,12 +1480,12 @@
       'Podrás cargarla desde el acceso de integrantes.': 'Vous pourrez la téléverser plus tard depuis l’accès membres.',
       'El registro está guardado. Podrás cargar la fotografía desde el acceso de integrantes.': 'Votre inscription est enregistrée. Vous pourrez téléverser la photo plus tard depuis l’accès membres.',
       'Preparando correo de confirmación': 'Préparation de l’e-mail de confirmation',
-      'El registro ya está guardado en Supabase.': 'L’inscription est déjà enregistrée dans Supabase.',
+      'Tu registro está completo.': 'Votre inscription est terminée.',
       'Enviando correo de confirmación': 'Envoi de l’e-mail de confirmation',
       'Correo enviado': 'E-mail envoyé',
-      'Registro guardado; correo programado': 'Inscription enregistrée ; e-mail programmé',
+      'Correo de bienvenida en camino': 'E-mail de bienvenue en cours d’envoi',
       'Registro guardado; correo no confirmado': 'Inscription enregistrée ; e-mail non confirmé',
-      'Tu registro está completo. Supabase reintentará automáticamente el correo; guarda también el código mostrado en pantalla.': 'Votre inscription est terminée. Supabase retentera automatiquement l’envoi de l’e-mail ; conservez également le code affiché à l’écran.',
+      'Recibirás un correo de bienvenida con tus datos de acceso. Guarda tu código de integrante.': 'Vous recevrez un e-mail de bienvenue avec vos identifiants. Conservez votre code de membre.',
       'Tu registro está completo. Guarda el código mostrado en pantalla.': 'Votre inscription est terminée. Conservez le code affiché à l’écran.',
       'Unirse al Grupo Oficial de WhatsApp': 'Rejoindre le groupe WhatsApp officiel',
       'Mega Grupo Movida SST': 'Groupe d’étude Venezuela',
@@ -2364,10 +2364,10 @@
                 ? 'fa-solid fa-clock-rotate-left text-amber-600 mt-0.5'
                 : 'fa-solid fa-triangle-exclamation text-amber-600 mt-0.5';
             title.textContent = estado === 'pendiente'
-                ? 'Registro guardado; correo programado'
+                ? 'Correo de bienvenida en camino'
                 : 'Registro guardado; correo no confirmado';
             text.textContent = estado === 'pendiente'
-                ? 'Tu registro está completo. Supabase reintentará automáticamente el correo; guarda también el código mostrado en pantalla.'
+                ? 'Recibirás un correo de bienvenida con tus datos de acceso. Guarda tu código de integrante.'
                 : 'Tu registro está completo. Guarda el código mostrado en pantalla.';
         }
 
