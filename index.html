@@ -1838,8 +1838,9 @@
         const SUPABASE_URL = 'https://lfdmbkzghnwvsapxypvt.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_bRnkA6PA8-v073nrw9zxiQ_8rVGiOn1';
 
-        // Google Apps Script guarda la fotografía en Google Drive y envía el correo.
+        // Google Drive API guarda las nuevas fotografías; Apps Script conserva correo y respaldo temporal.
         // Supabase conserva los datos y sólo recibe la URL pública de la fotografía.
+        const DRIVE_PHOTO_API_URL = SUPABASE_URL + '/functions/v1/drive-photo-api';
         const EMAIL_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvXvf9ekmvxy37uyJFj8anLKGgQRSyf8fe4G_SKsxDBt7kEvB_govxEv9Nu7iSWNoBJg/exec';
         const supabaseClient = window.supabase?.createClient
             ? window.supabase.createClient(
@@ -2107,7 +2108,7 @@
             const timeoutId = setTimeout(() => controller.abort(), 60000);
 
             try {
-                const response = await fetch(EMAIL_SCRIPT_URL, {
+                const opcionesFoto = {
                     method: 'POST',
                     body: datosFoto,
                     headers: {
@@ -2115,14 +2116,24 @@
                     },
                     redirect: 'follow',
                     signal: controller.signal
-                });
-
-                const rawText = await response.text();
+                };
+                // La API nueva conserva las fotos en Drive y confirma su enlace en Supabase.
+                let response = await fetch(DRIVE_PHOTO_API_URL, opcionesFoto);
                 let resultado;
                 try {
-                    resultado = JSON.parse(rawText);
+                    resultado = JSON.parse(await response.text());
                 } catch (_) {
-                    throw new Error('Google Apps Script devolvió una respuesta no válida al subir la fotografía.');
+                    throw new Error('No se pudo confirmar la respuesta del servicio de fotografías.');
+                }
+                // Transición reversible: únicamente recurrir al servicio anterior
+                // si el servidor confirma que todavía no inició ninguna carga.
+                if (response.status === 503 && resultado?.fallback_safe === true) {
+                    response = await fetch(EMAIL_SCRIPT_URL, opcionesFoto);
+                    try {
+                        resultado = JSON.parse(await response.text());
+                    } catch (_) {
+                        throw new Error('No se pudo confirmar la respuesta del servicio de respaldo.');
+                    }
                 }
 
                 if (!response.ok || resultado?.result !== 'success' || !resultado?.foto_url) {
