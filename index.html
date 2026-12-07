@@ -431,8 +431,14 @@
         <section id="registro-panel-registro" class="registro-app-panel" role="tabpanel" aria-labelledby="registro-tab-registro">
           <div class="registro-section-intro registro-intro-form">
             <p class="registro-kicker">Registro internacional · Gratuito</p>
-            <h2>Forma parte de nuestra comunidad</h2>
-            <p>Completa tus datos en tres pasos para obtener tu código y credencial de integrante. Tus avances se conservan mientras visitas las demás secciones de esta página.</p>
+            <h2>¿Qué obtienes al registrarte?</h2>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+              <li class="rounded-xl border border-slate-200 bg-white p-3"><strong class="text-sm text-movida-blue">Más de 40 aplicaciones de SST</strong><p>Practica con simuladores de equipos de medición de higiene ocupacional y consulta guías para evaluar riesgos, investigar accidentes y planificar medidas preventivas.</p></li>
+              <li class="rounded-xl border border-slate-200 bg-white p-3"><strong class="text-sm text-movida-blue">Cuenta en la Academia La Movida de SST+</strong><p>Al registrarte, se crea automáticamente tu usuario en la Academia. Si ya tienes una cuenta, se actualizan tus datos.</p></li>
+              <li class="rounded-xl border border-slate-200 bg-white p-3"><strong class="text-sm text-movida-blue">Credencial digital y perfil profesional</strong><p>Obtén tu credencial con foto y código QR. En el Directorio SST+ puedes mostrar tu experiencia y los servicios que ofreces.</p></li>
+              <li class="rounded-xl border border-slate-200 bg-white p-3"><strong class="text-sm text-movida-blue">Grupos de WhatsApp</strong><p>Solicita el ingreso al grupo de tu país para consultar dudas técnicas, compartir experiencias y estudiar normas de SST. En Venezuela también puedes solicitar el ingreso al grupo de tu estado.</p></li>
+            </ul>
+            <p class="font-semibold">Para ingresar a las aplicaciones, usa tu número de documento de identidad y la clave que se genera al registrarte y que recibirás por correo electrónico.</p>
             <a href="https://directorio.movidasst.com/#perfil" class="inline-flex mt-3 rounded-xl bg-white px-4 py-3 text-sm font-bold text-movida-teal border border-movida-teal">Ya estoy registrado · Actualizar mi perfil</a>
           </div>
         <div class="bg-white rounded-3xl border border-movida-border shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
@@ -602,10 +608,11 @@
                                 <i class="fa-brands fa-whatsapp text-movida-green text-sm"></i> WhatsApp *
                             </label>
                             <div class="relative">
-                                <input type="tel" inputmode="tel" id="wasap_mask" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 text-base font-semibold text-movida-blue tracking-wide focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm" placeholder="Número de WhatsApp" />
+                                <input type="tel" inputmode="tel" id="wasap_mask" aria-describedby="wasapHelp wasapGrupoHelp" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 text-base font-semibold text-movida-blue tracking-wide focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm" placeholder="Número de WhatsApp" />
                                 <span class="absolute right-3.5 top-1/2 -translate-y-1/2 feedback-icon hidden"></span>
                             </div>
                             <p id="wasapHelp" class="mt-1.5 text-[0.7rem] text-slate-400 font-medium"><i class="fa-solid fa-circle-info mr-1"></i>Selecciona el prefijo e ingresa un número válido con código internacional.</p>
+                            <p id="wasapGrupoHelp" class="mt-2 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">Registra el mismo número de WhatsApp que usarás para solicitar el ingreso a los grupos. Los administradores verificarán que ambos números coincidan antes de aprobar tu solicitud.</p>
                             <!-- Input oculto que guardará el número limpio para el Backend -->
                             <input type="hidden" id="wasap_hidden" name="wasap" />
                         </div>
@@ -645,9 +652,10 @@
                                 <i class="fa-regular fa-envelope text-movida-teal/70 text-xs"></i> Correo Electrónico *
                             </label>
                             <div class="relative">
-                                <input type="email" id="correo" name="correo" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 pr-10 text-base text-slate-800 focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm" placeholder="usuario@dominio.com" />
+                                <input type="email" id="correo" aria-describedby="correoHelp" name="correo" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 pr-10 text-base text-slate-800 focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm" placeholder="usuario@dominio.com" />
                                 <span class="absolute right-3.5 top-1/2 -translate-y-1/2 feedback-icon hidden"></span>
                             </div>
+                            <p id="correoHelp" class="mt-2 text-sm text-slate-600">Escribe un correo que puedas consultar. Allí recibirás tu clave de acceso.</p>
                         </div>
 
                         <!-- LinkedIn opcional -->
@@ -870,7 +878,7 @@
                 <div class="flex flex-col items-center">
                     <i class="fa-solid fa-circle-check text-movida-green text-4xl mb-2"></i>
                     <h3 class="text-base font-bold text-movida-blue">¡Registro Exitoso!</h3>
-                    <p class="text-xs text-slate-600 mt-1">¡Felicidades! Ya formas parte de nuestra red.</p>
+                    <p class="text-xs text-slate-600 mt-1">Revisa tu correo para obtener tu clave de acceso.</p>
                     
                     <div class="bg-white px-4 py-3 rounded-2xl border border-movida-teal/20 my-4 shadow-sm w-full max-w-xs">
                         <span class="text-[0.7rem] uppercase font-bold text-slate-400 block tracking-widest">Código Único de Integrante</span>
@@ -898,9 +906,10 @@
                         </div>
                     </div>
 
+                    <p class="mb-3 text-sm text-slate-700"><span>Para solicitar el ingreso al grupo, abre WhatsApp con el número que registraste:</span> <strong id="numeroGrupoConfirmado" dir="ltr" data-no-translate></strong></p>
                     <!-- Accesos a grupos de WhatsApp según país -->
                     <a id="successWhatsappGroup" href="https://chat.whatsapp.com/INlj0fDRfsrJapArSVzGMt?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition-transform transform active:scale-95 text-sm mb-2 cursor-pointer animate-pulse-subtle">
-                        <i class="fa-brands fa-whatsapp text-lg"></i> <span id="successWhatsappGroupText">Mega Grupo Movida SST</span>
+                        <i class="fa-brands fa-whatsapp text-lg"></i> <span id="successWhatsappGroupText">Solicitar ingreso al grupo de Venezuela</span>
                     </a>
 
                     <a id="successWhatsappStatesGroup" href="https://chat.whatsapp.com/E3A0nzbY4TkE6WXsPI10nW" target="_blank" rel="noopener noreferrer" class="hidden w-full items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-[#128C4A] border-2 border-[#25D366]/40 font-black py-3.5 px-4 rounded-xl shadow-sm transition-transform transform active:scale-95 text-sm mb-2 cursor-pointer">
@@ -1142,6 +1151,22 @@
       'Siguiente': 'Next',
       'Completar Registro': 'Complete Registration',
       '¡Registro Exitoso!': 'Registration successful!',
+      "¿Qué obtienes al registrarte?": "What do you get when you register?",
+      "Más de 40 aplicaciones de SST": "Over 40 occupational safety and health apps",
+      "Practica con simuladores de equipos de medición de higiene ocupacional y consulta guías para evaluar riesgos, investigar accidentes y planificar medidas preventivas.": "Practise with occupational hygiene measurement equipment simulators and use guides to assess risks, investigate accidents and plan preventive measures.",
+      "Cuenta en la Academia La Movida de SST+": "La Movida de SST+ Academy account",
+      "Al registrarte, se crea automáticamente tu usuario en la Academia. Si ya tienes una cuenta, se actualizan tus datos.": "Registration automatically creates your Academy account or updates your details if you already have one.",
+      "Credencial digital y perfil profesional": "Digital membership card and professional profile",
+      "Obtén tu credencial con foto y código QR. En el Directorio SST+ puedes mostrar tu experiencia y los servicios que ofreces.": "Get your membership card with a photo and QR code. Showcase your experience and services in the SST+ Directory.",
+      "Grupos de WhatsApp": "WhatsApp groups",
+      "Solicita el ingreso al grupo de tu país para consultar dudas técnicas, compartir experiencias y estudiar normas de SST. En Venezuela también puedes solicitar el ingreso al grupo de tu estado.": "Request to join your country’s group to ask technical questions, share experiences and study safety and health standards. In Venezuela you can also request to join your state group.",
+      "Para ingresar a las aplicaciones, usa tu número de documento de identidad y la clave que se genera al registrarte y que recibirás por correo electrónico.": "To sign in to the apps, use your identity document number and the access code generated at registration and sent to you by email.",
+      "Escribe un correo que puedas consultar. Allí recibirás tu clave de acceso.": "Enter an email address you can check. Your access code will be sent there.",
+      "Registra el mismo número de WhatsApp que usarás para solicitar el ingreso a los grupos. Los administradores verificarán que ambos números coincidan antes de aprobar tu solicitud.": "Enter the WhatsApp number you will use to request to join the groups. Administrators will check that the numbers match before approving your request.",
+      "Para solicitar el ingreso al grupo, abre WhatsApp con el número que registraste:": "To request to join the group, open WhatsApp with your registered number:",
+      "Solicitar ingreso al grupo de Venezuela": "Request to join the Venezuela group",
+      "Solicitar ingreso al grupo internacional": "Request to join the international group",
+      "Revisa tu correo para obtener tu clave de acceso.": "Check your email for your access code.",
       '¡Felicidades! Ya formas parte de nuestra red.': 'Congratulations! You are now part of our network.',
       'Código Único de Integrante': 'Unique Member Code',
       'Preparando fotografía': 'Preparing photo',
@@ -1317,6 +1342,22 @@
       'Siguiente': 'Próximo',
       'Completar Registro': 'Concluir Registro',
       '¡Registro Exitoso!': 'Registro concluído!',
+      "¿Qué obtienes al registrarte?": "O que você recebe ao se cadastrar?",
+      "Más de 40 aplicaciones de SST": "Mais de 40 aplicativos de SST",
+      "Practica con simuladores de equipos de medición de higiene ocupacional y consulta guías para evaluar riesgos, investigar accidentes y planificar medidas preventivas.": "Pratique com simuladores de equipamentos de medição de higiene ocupacional e consulte guias para avaliar riscos, investigar acidentes e planejar medidas preventivas.",
+      "Cuenta en la Academia La Movida de SST+": "Conta na Academia La Movida de SST+",
+      "Al registrarte, se crea automáticamente tu usuario en la Academia. Si ya tienes una cuenta, se actualizan tus datos.": "O cadastro cria automaticamente sua conta na Academia ou atualiza seus dados se você já tiver uma conta.",
+      "Credencial digital y perfil profesional": "Credencial digital e perfil profissional",
+      "Obtén tu credencial con foto y código QR. En el Directorio SST+ puedes mostrar tu experiencia y los servicios que ofreces.": "Receba sua credencial com foto e código QR. Apresente sua experiência e seus serviços no Diretório SST+.",
+      "Grupos de WhatsApp": "Grupos de WhatsApp",
+      "Solicita el ingreso al grupo de tu país para consultar dudas técnicas, compartir experiencias y estudiar normas de SST. En Venezuela también puedes solicitar el ingreso al grupo de tu estado.": "Solicite a entrada no grupo do seu país para tirar dúvidas técnicas, compartilhar experiências e estudar normas de SST. Na Venezuela, você também pode solicitar a entrada no grupo do seu estado.",
+      "Para ingresar a las aplicaciones, usa tu número de documento de identidad y la clave que se genera al registrarte y que recibirás por correo electrónico.": "Para acessar os aplicativos, use o número do seu documento de identidade e o código gerado no cadastro e enviado por e-mail.",
+      "Escribe un correo que puedas consultar. Allí recibirás tu clave de acceso.": "Informe um e-mail que você possa consultar. Você receberá seu código de acesso nesse endereço.",
+      "Registra el mismo número de WhatsApp que usarás para solicitar el ingreso a los grupos. Los administradores verificarán que ambos números coincidan antes de aprobar tu solicitud.": "Cadastre o mesmo número de WhatsApp que usará para solicitar a entrada nos grupos. Os administradores verificarão se os números coincidem antes de aprovar sua solicitação.",
+      "Para solicitar el ingreso al grupo, abre WhatsApp con el número que registraste:": "Para solicitar a entrada no grupo, abra o WhatsApp com o número cadastrado:",
+      "Solicitar ingreso al grupo de Venezuela": "Solicitar entrada no grupo da Venezuela",
+      "Solicitar ingreso al grupo internacional": "Solicitar entrada no grupo internacional",
+      "Revisa tu correo para obtener tu clave de acceso.": "Confira seu e-mail para obter seu código de acesso.",
       '¡Felicidades! Ya formas parte de nuestra red.': 'Parabéns! Você já faz parte da nossa rede.',
       'Código Único de Integrante': 'Código Único de Integrante',
       'Preparando fotografía': 'Preparando foto',
@@ -1492,6 +1533,22 @@
       'Siguiente': 'Suivant',
       'Completar Registro': 'Terminer l’inscription',
       '¡Registro Exitoso!': 'Inscription réussie !',
+      "¿Qué obtienes al registrarte?": "Quels sont les avantages de l’inscription ?",
+      "Más de 40 aplicaciones de SST": "Plus de 40 applications de SST",
+      "Practica con simuladores de equipos de medición de higiene ocupacional y consulta guías para evaluar riesgos, investigar accidentes y planificar medidas preventivas.": "Entraînez-vous sur des simulateurs d’instruments de mesure en hygiène du travail et consultez des guides pour évaluer les risques, enquêter sur les accidents et planifier la prévention.",
+      "Cuenta en la Academia La Movida de SST+": "Compte à l’Académie La Movida de SST+",
+      "Al registrarte, se crea automáticamente tu usuario en la Academia. Si ya tienes una cuenta, se actualizan tus datos.": "L’inscription crée automatiquement votre compte à l’Académie ou met à jour vos informations si vous avez déjà un compte.",
+      "Credencial digital y perfil profesional": "Carte de membre numérique et profil professionnel",
+      "Obtén tu credencial con foto y código QR. En el Directorio SST+ puedes mostrar tu experiencia y los servicios que ofreces.": "Obtenez votre carte avec photo et code QR. Présentez votre expérience et vos services dans l’annuaire SST+.",
+      "Grupos de WhatsApp": "Groupes WhatsApp",
+      "Solicita el ingreso al grupo de tu país para consultar dudas técnicas, compartir experiencias y estudiar normas de SST. En Venezuela también puedes solicitar el ingreso al grupo de tu estado.": "Demandez à rejoindre le groupe de votre pays pour poser des questions techniques, échanger et étudier les normes de SST. Au Venezuela, vous pouvez aussi rejoindre le groupe de votre État sur demande.",
+      "Para ingresar a las aplicaciones, usa tu número de documento de identidad y la clave que se genera al registrarte y que recibirás por correo electrónico.": "Pour accéder aux applications, utilisez votre numéro de pièce d’identité et le code généré à l’inscription et envoyé par courriel.",
+      "Escribe un correo que puedas consultar. Allí recibirás tu clave de acceso.": "Indiquez une adresse que vous pouvez consulter. Vous y recevrez votre code d’accès.",
+      "Registra el mismo número de WhatsApp que usarás para solicitar el ingreso a los grupos. Los administradores verificarán que ambos números coincidan antes de aprobar tu solicitud.": "Indiquez le numéro WhatsApp que vous utiliserez pour demander à rejoindre les groupes. Les administrateurs vérifieront que les numéros correspondent avant d’approuver votre demande.",
+      "Para solicitar el ingreso al grupo, abre WhatsApp con el número que registraste:": "Pour demander à rejoindre le groupe, ouvrez WhatsApp avec le numéro inscrit :",
+      "Solicitar ingreso al grupo de Venezuela": "Demander à rejoindre le groupe du Venezuela",
+      "Solicitar ingreso al grupo internacional": "Demander à rejoindre le groupe international",
+      "Revisa tu correo para obtener tu clave de acceso.": "Consultez votre messagerie pour obtenir votre code d’accès.",
       '¡Felicidades! Ya formas parte de nuestra red.': 'Félicitations ! Vous faites désormais partie de notre réseau.',
       'Código Único de Integrante': 'Code unique de membre',
       'Preparando fotografía': 'Préparation de la photo',
@@ -2239,7 +2296,8 @@
                 'Guarda tu código. Podrás cargar la fotografía desde el acceso de integrantes.';
         }
 
-        function finalizarRegistroVisual(codigo, paisIso2 = 'VE') {
+        function finalizarRegistroVisual(codigo, paisIso2, telefono) {
+            document.getElementById('numeroGrupoConfirmado').textContent = telefono;
             document.getElementById('codigoDisplay').innerText = codigo;
             const esVenezuela = String(paisIso2 || 'VE').toUpperCase() === 'VE';
             const grupoWhatsapp = document.getElementById('successWhatsappGroup');
@@ -2275,8 +2333,8 @@
             })();
             if (grupoWhatsappTexto) {
                 grupoWhatsappTexto.textContent = esVenezuela
-                    ? 'Mega Grupo Movida SST'
-                    : 'Unirse al Grupo La Movida SST Internacional';
+                    ? 'Solicitar ingreso al grupo de Venezuela'
+                    : 'Solicitar ingreso al grupo internacional';
             }
             if (gruposEstadosWhatsapp) {
                 gruposEstadosWhatsapp.classList.toggle('hidden', !esVenezuela);
@@ -2909,6 +2967,7 @@
                 }
 
                 let registroCreado = null;
+                let telefonoE164 = '';
 
                 try {
                     if (!window.supabase || !supabaseClient) {
@@ -2954,7 +3013,7 @@
                             carreraOtraInput.value.trim();
                     }
 
-                    const telefonoE164 = telefonoIntl?.getNumber() || '';
+                    telefonoE164 = telefonoIntl?.getNumber() || '';
                     if (!telefonoIntl?.isValidNumber() || !/^\+[1-9]\d{6,14}$/.test(telefonoE164)) {
                         throw new Error('El número de WhatsApp no es válido para el prefijo seleccionado.');
                     }
@@ -3124,7 +3183,7 @@
                             foto?.fotoUrl || null
                     };
 
-                    finalizarRegistroVisual(codigo, paisIso2);
+                    finalizarRegistroVisual(codigo, paisIso2, telefonoE164);
 
                     // El correo no revierte el registro.
                     void enviarCorreoRegistroGmail(
@@ -3185,7 +3244,8 @@
                     ) {
                         finalizarRegistroVisual(
                             registroCreado.codigo_integrante,
-                            registroCreado.pais_iso2 || 'VE'
+                            registroCreado.pais_iso2 || 'VE',
+                            telefonoE164
                         );
 
                         actualizarEstadoFoto(
