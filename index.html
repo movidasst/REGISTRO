@@ -681,7 +681,7 @@
                         <!-- Grado de Instrucción -->
                         <div class="flex flex-col relative">
                             <label for="grado" class="text-sm font-bold text-movida-blue mb-1.5 flex items-center gap-2">
-                                <i class="fa-solid fa-graduation-cap text-movida-teal/70 text-xs"></i> Grado de Instrucción *
+                                <i class="fa-solid fa-graduation-cap text-movida-teal/70 text-xs"></i> Nivel de formación alcanzado *
                             </label>
                             <div class="relative">
                                 <select id="grado" name="grado" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 pr-10 text-base text-slate-800 focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm">
@@ -715,7 +715,7 @@
                         <!-- Carrera -->
                         <div class="flex flex-col relative">
                             <label for="carrera_select" class="text-sm font-bold text-movida-blue mb-1.5 flex items-center gap-2">
-                                <i class="fa-solid fa-award text-movida-teal/70 text-xs"></i> Carrera *
+                                <i class="fa-solid fa-award text-movida-teal/70 text-xs"></i> Carrera o área de formación *
                             </label>
                             <div class="relative">
                                 <select id="carrera_select" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 pr-10 text-base text-slate-800 focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm">
@@ -755,7 +755,7 @@
                         <!-- Postgrado -->
                         <div class="flex flex-col relative">
                             <label for="postgrado" class="text-sm font-bold text-movida-blue mb-1.5 flex items-center gap-2">
-                                <i class="fa-solid fa-user-graduate text-movida-teal/70 text-xs"></i> Postgrado *
+                                <i class="fa-solid fa-user-graduate text-movida-teal/70 text-xs"></i> Postgrado culminado *
                             </label>
                             <div class="relative">
                                 <select id="postgrado" name="postgrado" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 pr-10 text-base text-slate-800 focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm">
@@ -773,7 +773,7 @@
                         <!-- Doctorado -->
                         <div class="flex flex-col relative">
                             <label for="doctorado" class="text-sm font-bold text-movida-blue mb-1.5 flex items-center gap-2">
-                                <i class="fa-solid fa-book text-movida-teal/70 text-xs"></i> Doctorado / Post Doctorado *
+                                <i class="fa-solid fa-book text-movida-teal/70 text-xs"></i> Doctorado / Postdoctorado culminado *
                             </label>
                             <div class="relative">
                                 <select id="doctorado" name="doctorado" required class="w-full rounded-2xl border border-movida-border bg-slate-50/50 px-4 py-3.5 pr-10 text-base text-slate-800 focus:bg-white focus:border-movida-teal focus:ring-1 focus:ring-movida-teal outline-none transition-all shadow-sm">
@@ -786,6 +786,7 @@
                             </div>
                         </div>
 
+                        <div class="step-wide space-y-3 rounded-2xl bg-teal-50/60 border border-teal-100 p-4"><h3 class="font-bold text-movida-teal">Formación declarada</h3><p class="text-xs text-slate-600">Diferencia títulos culminados de estudios en curso. Estos datos se muestran en tu perfil público y no constituyen una verificación documental.</p><label class="block text-sm font-bold text-movida-blue">Título obtenido (si aplica)<input type="text" name="titulo_obtenido" maxlength="160" class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm" placeholder="Opcional"></label><label class="block text-sm font-bold text-movida-blue">Área de desempeño profesional<input type="text" name="area_desempeno" maxlength="160" class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm" placeholder="Opcional"></label><label class="block text-sm font-bold text-movida-blue">Formación complementaria (cursos, diplomados)<input type="text" name="formacion_complementaria" maxlength="500" class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm" placeholder="Opcional"></label><label class="block text-sm font-bold text-movida-blue">Estudios en curso<input type="text" name="estudios_en_curso" maxlength="300" class="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm" placeholder="Opcional"></label><label class="flex items-start gap-2 text-xs text-slate-700"><input type="checkbox" name="academico_confirmado" value="true" class="mt-1">Confirmo que el nivel, título, postgrado y doctorado informados corresponden a estudios culminados.</label></div>
                         <!-- Foto UI -->
                         <div class="step-wide flex flex-col relative">
                             <label class="text-sm font-bold text-movida-blue mb-2 flex items-center gap-2">
@@ -3106,6 +3107,11 @@
                                 ? null
                                 : valorDoctorado,
 
+                        titulo_obtenido: String(formData.get('titulo_obtenido') || '').trim() || null,
+                        area_desempeno: String(formData.get('area_desempeno') || '').trim() || null,
+                        formacion_complementaria: String(formData.get('formacion_complementaria') || '').trim() || null,
+                        estudios_en_curso: String(formData.get('estudios_en_curso') || '').trim() || null,
+                        academico_confirmado: formData.get('academico_confirmado') === 'true',
                         linkedin
                     };
 
